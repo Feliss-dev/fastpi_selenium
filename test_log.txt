@@ -1,0 +1,10 @@
+[2025-08-14 14:31:00] - TEST: Khởi động | STATUS: INFO | MESSAGE: Bắt đầu chạy các test case tự động.
+[2025-08-14 14:31:03] - TEST: TCTSV_FUNC_03 - Bỏ trống tất cả các trường | STATUS: PASS | MESSAGE: Thông báo lỗi cho các trường trống hiển thị đúng.
+[2025-08-14 14:31:07] - TEST: TCTSV_MSV_02 - Mã sinh viên ít hơn 6 ký tự | STATUS: PASS | MESSAGE: Thông báo lỗi cho mã sinh viên quá ngắn hiển thị đúng.
+[2025-08-14 14:31:11] - TEST: TCTSV_MSV_03 - Mã sinh viên chứa ký tự đặc biệt | STATUS: PASS | MESSAGE: Thông báo lỗi cho mã sinh viên chứa ký tự đặc biệt hiển thị đúng.
+[2025-08-14 14:31:15] - TEST: TCTSV_HT_02 - Họ và tên chứa số | STATUS: PASS | MESSAGE: Thông báo lỗi cho họ tên chứa số hiển thị đúng.
+[2025-08-14 14:31:19] - TEST: TCTSV_SĐT_04 - Số điện thoại chứa ký tự chữ | STATUS: PASS | MESSAGE: Thông báo lỗi cho số điện thoại chứa chữ hiển thị đúng.
+[2025-08-14 14:31:24] - TEST: TCTSV_ĐC_02 - Địa chỉ ít hơn 5 ký tự | STATUS: PASS | MESSAGE: Thông báo lỗi cho địa chỉ quá ngắn hiển thị đúng.
+[2025-08-14 14:31:28] - TEST: TCTSV_FUNC_02 - Mã sinh viên đã tồn tại | STATUS: FAIL | MESSAGE: Lỗi: 
+[2025-08-14 14:31:33] - TEST: TCTSV_FUNC_01 - Thêm mới thành công | STATUS: FAIL | MESSAGE: Lỗi: 
+[2025-08-14 14:31:35] - TEST: Kết thúc | STATUS: INFO | MESSAGE: Đã hoàn thành tất cả test case.

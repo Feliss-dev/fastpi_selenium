@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Thêm mới sinh viên</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f6f8fa;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 40px auto;
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            padding: 32px 24px;
+        }
+
+        h2 {
+            text-align: center;
+            color: #2c3e50;
+        }
+
+        h3 {
+            color: #34495e;
+            margin-top: 24px;
+            margin-bottom: 16px;
+            text-align: center;
+        }
+
+        label {
+            font-weight: bold;
+            margin-top: 12px;
+            display: block;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 8px;
+            margin-top: 4px;
+            margin-bottom: 8px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+
+        .error {
+            color: #e74c3c;
+            font-size: 0.95em;
+            margin-bottom: 8px;
+        }
+
+        .success {
+            color: #27ae60;
+            font-size: 1em;
+            text-align: center;
+            margin-bottom: 12px;
+        }
+
+        input[type="submit"] {
+            background: #3498db;
+            color: #fff;
+            border: none;
+            padding: 10px 0;
+            width: 100%;
+            border-radius: 4px;
+            font-size: 1em;
+            cursor: pointer;
+            margin-top: 12px;
+        }
+
+        input[type="submit"]:hover {
+            background: #2980b9;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 16px;
+        }
+
+        th,
+        td {
+            border: 1px solid #ccc;
+            padding: 8px;
+            text-align: left;
+        }
+
+        th {
+            background: #ecf0f1;
+        }
+
+        tr:nth-child(even) {
+            background: #f9f9f9;
+        }
+
+        .table-container {
+            max-height: 350px;
+            overflow-y: auto;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h2>Thêm mới sinh viên</h2>
+        {% if msg %}
+        <div class="success">{{ msg }}</div>
+        {% endif %}
+        <form id="studentForm" method="post" action="/add" novalidate>
+            <label for="id">Mã sinh viên:</label>
+            <input type="text" name="id" id="id" required>
+            <div class="error" id="idError"></div>
+
+            <label for="name">Họ và tên:</label>
+            <input type="text" name="name" id="name" required>
+            <div class="error" id="nameError"></div>
+
+            <label for="phone">Số điện thoại:</label>
+            <input type="text" name="phone" id="phone" required pattern="^0\d{9,10}$">
+            <div class="error" id="phoneError"></div>
+
+            <label for="address">Địa chỉ:</label>
+            <input type="text" name="address" id="address" required>
+            <div class="error" id="addressError"></div>
+
+            <input type="submit" value="Thêm mới">
+        </form>
+        <hr>
+        <h3 style="text-align:center;">Danh sách sinh viên</h3>
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Mã SV</th>
+                        <th>Họ và tên</th>
+                        <th>SĐT</th>
+                        <th>Địa chỉ</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for sv in students %}
+                    <tr>
+                        <td>{{ sv[0] }}</td>
+                        <td>{{ sv[1] }}</td>
+                        <td>{{ sv[2] }}</td>
+                        <td>{{ sv[3] }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <script>
+        document.getElementById('studentForm').addEventListener('submit', function (e) {
+            let valid = true;
+
+            // Reset errors
+            document.getElementById('idError').textContent = '';
+            document.getElementById('nameError').textContent = '';
+            document.getElementById('phoneError').textContent = '';
+            document.getElementById('addressError').textContent = '';
+
+            // Validate mã sinh viên
+            const id = document.getElementById('id').value.trim();
+            if (id === '') {
+                document.getElementById('idError').textContent = 'Mã sinh viên không được để trống!';
+                valid = false;
+            } else if (!/^[A-Za-z0-9]{6,}$/.test(id)) {
+                document.getElementById('idError').textContent = 'Mã sinh viên phải từ 6 ký tự, chỉ gồm chữ và số!';
+                valid = false;
+            } else if (/\s/.test(id)) {
+                document.getElementById('idError').textContent = 'Mã sinh viên không được chứa khoảng trắng!';
+                valid = false;
+            }
+
+            // Validate họ tên
+            const name = document.getElementById('name').value.trim();
+            if (name === '') {
+                document.getElementById('nameError').textContent = 'Họ và tên không được để trống!';
+                valid = false;
+            } else if (!/^([A-ZÀ-Ỹ][a-zà-ỹ]+)(\s[A-ZÀ-Ỹ][a-zà-ỹ]+)*$/.test(name)) {
+                document.getElementById('nameError').textContent = 'Họ tên phải viết hoa chữ cái đầu, không chứa số/ký tự đặc biệt!';
+                valid = false;
+            }
+
+            // Validate số điện thoại
+            const phone = document.getElementById('phone').value.trim();
+            if (phone === '') {
+                document.getElementById('phoneError').textContent = 'Số điện thoại không được để trống!';
+                valid = false;
+            } else if (!/^0\d{9,10}$/.test(phone)) {
+                document.getElementById('phoneError').textContent = 'Số điện thoại phải bắt đầu bằng 0 và có 10-11 số!';
+                valid = false;
+            }
+
+            // Validate địa chỉ
+            const address = document.getElementById('address').value.trim();
+            if (address === '') {
+                document.getElementById('addressError').textContent = 'Địa chỉ không được để trống!';
+                valid = false;
+            } else if (address.length < 5) {
+                document.getElementById('addressError').textContent = 'Địa chỉ phải từ 5 ký tự trở lên!';
+                valid = false;
+            }
+
+            if (!valid) {
+                e.preventDefault();
+            }
+        });
+    </script>
+</body>
+
+</html>
